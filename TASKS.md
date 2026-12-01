@@ -32,5 +32,5 @@ Execute em ordem. Cada tarefa = testes + código + commit. Referências em `SPEC
 - [x] **T17 · Task manager** — `integrations/asana.py` e escolha por `TASK_MANAGER` (§11); a interface e o `integrations/local.py` já entraram na T15 (D36). *Aceite:* AC14 com Asana mockado (respx).
 - [x] **T18 · Frontend: Nova demanda + Ficha** — telas 1 e 2 da §13 consumindo a API.
 - [x] **T19 · Frontend: Approval Gate, Quadro e Registro** — telas 3, 4 e 5 da §13. *Aceite:* caso 06 executado ponta a ponta na UI.
-- [ ] **T20 · Avaliação de classificação** — `tests/data/classification.jsonl` com ≥ 20 frases rotuladas; teste mede acurácia ≥ 90% com o Fake; script `make eval-llm` mede com o LLM real. *Aceite:* AC02.
+- [x] **T20 · Avaliação de classificação** — `tests/data/classification.jsonl` com ≥ 20 frases rotuladas; teste mede acurácia ≥ 90% com o Fake; script `make eval-llm` mede com o LLM real. *Aceite:* AC02.
 - [ ] **T21 · Documentação final** — README com setup, comandos, arquitetura, prints do fluxo e resultado de `make test`. *Aceite:* SPEC §19 cumprida.

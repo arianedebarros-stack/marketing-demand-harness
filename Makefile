@@ -4,7 +4,7 @@ FRONTEND := frontend
 VENV := $(BACKEND)/.venv
 BIN := $(abspath $(VENV))/bin
 
-.PHONY: setup setup-backend setup-frontend db migrate dev dev-backend dev-frontend test test-frontend test-backend lint llm-smoke
+.PHONY: setup setup-backend setup-frontend db migrate dev dev-backend dev-frontend test test-frontend test-backend lint llm-smoke eval-llm
 
 setup: setup-backend setup-frontend
 
@@ -48,3 +48,9 @@ lint:
 # Uso: make llm-smoke   ou   make llm-smoke MSG="Faz uma arte da Ferjá para sexta"
 llm-smoke:
 	cd $(BACKEND) && $(BIN)/python -m app.cli.llm_smoke "$(MSG)"
+
+# Avaliação da classificação com o LLM real (T20, AC02): uma chamada por frase de
+# backend/tests/data/classification.jsonl, sem fallback. Sai com 1 se a acurácia ficar abaixo de 90%.
+# Uso: make eval-llm   ou   make eval-llm DATASET=caminho/para/outro.jsonl
+eval-llm:
+	cd $(BACKEND) && $(BIN)/python -m app.cli.eval_llm $(DATASET)
