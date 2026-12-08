@@ -405,3 +405,8 @@ Quando uma decisão mudar, registre a nova entrada com data e indique qual ela s
 - **Meta.** 90% (AC02), constante `TARGET_ACCURACY` em `app/cli/eval_llm.py`. É critério de aceite da SPEC, não regra de negócio, por isso não está em `config/`.
 - **Resultado com o Fake.** 28/30 = 93,3%. Os erros são as frases de Push e E-mail (viram Outro). Quatro acertos ficam abaixo do limite: "Faz promoção da Krona." (Arte 0,55) e os três pedidos vagos (Outro 0,40). O teste fixa esses números, então uma mudança no Fake ou no dataset que os altere aparece no `make test`.
 - **`make eval-llm`.** Usa o LLM real (`ANTHROPIC_API_KEY` e `LLM_MODEL` do `.env`), sem fallback para o Fake, uma chamada por frase (30 chamadas). `DATASET=...` troca o arquivo. Um erro da API ou de resposta numa frase conta como erro e a avaliação continua. Credencial recusada interrompe a rodada. Sai com 1 abaixo da meta. Os testes usam o SDK simulado e nunca chamam a API.
+
+**D44 · Timeout de 15 s para o teste do caso 06 na UI** (2026-12-07, pedido da autora).
+- **O problema.** `frontend/tests/case06-flow.test.tsx` percorre as cinco telas num único teste e fica perto do limite padrão de 5 s do vitest. Em 2026-12-07, ele estourou o limite em 2 de 3 rodadas seguidas do `make test` (5053 ms e 5032 ms), sem nenhuma mudança no código. Na terceira, passou.
+- **A mudança.** Só esse teste ganhou um timeout de 15 s (`CASE06_TIMEOUT_MS`), passado no próprio `it`. Os outros testes continuam com o padrão de 5 s, que segue valendo para pegar lentidão nova.
+- **Por que não dividir o teste.** Ele é o aceite do caso 06 na UI (T19, D40): o valor está em percorrer o fluxo inteiro de uma vez.

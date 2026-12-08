@@ -32,6 +32,9 @@ const CASE_06 = [
     "Ainda aguardando aprovação de preço por Compras.",
 ];
 
+// Fluxo inteiro em 5 telas: passa perto do limite padrão de 5 s do vitest (D44).
+const CASE06_TIMEOUT_MS = 15_000;
+
 describe("caso 06 na UI (T19)", () => {
   it("pedido → respostas → aprovação → tarefa bloqueada → dependência resolvida → registro", async () => {
     const id = firstView().demand.request_id;
@@ -126,5 +129,5 @@ describe("caso 06 na UI (T19)", () => {
       `POST /requests/${id}/approve`,
       "POST /tasks/1/dependencies/0/resolve",
     ]);
-  });
+  }, CASE06_TIMEOUT_MS);
 });
