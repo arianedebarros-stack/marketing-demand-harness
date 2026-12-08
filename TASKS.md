@@ -33,4 +33,4 @@ Execute em ordem. Cada tarefa = testes + código + commit. Referências em `SPEC
 - [x] **T18 · Frontend: Nova demanda + Ficha** — telas 1 e 2 da §13 consumindo a API.
 - [x] **T19 · Frontend: Approval Gate, Quadro e Registro** — telas 3, 4 e 5 da §13. *Aceite:* caso 06 executado ponta a ponta na UI.
 - [x] **T20 · Avaliação de classificação** — `tests/data/classification.jsonl` com ≥ 20 frases rotuladas; teste mede acurácia ≥ 90% com o Fake; script `make eval-llm` mede com o LLM real. *Aceite:* AC02.
-- [ ] **T21 · Documentação final** — README com setup, comandos, arquitetura, prints do fluxo e resultado de `make test`. *Aceite:* SPEC §19 cumprida.
+- [x] **T21 · Documentação final** — README com setup, comandos, arquitetura, prints do fluxo e resultado de `make test`. *Aceite:* SPEC §19 cumprida.
